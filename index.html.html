@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Vérité sur les Manuscrits Bibliques</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --red: #c0392b;
+    --red-bright: #e74c3c;
+    --gold: #d4a843;
+    --grey: #1a1a1a;
+    --grey-mid: #2d2d2d;
+    --grey-text: #8a8a8a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(192,57,43,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red-bright);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-title span {
+    color: var(--red-bright);
+    display: block;
+  }
+
+  .hero-subtitle {
+    margin-top: 2rem;
+    max-width: 620px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--grey-text);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-subtitle strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .scroll-hint span {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--grey-text);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--red-bright), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── INTRO QUOTE ── */
+  .intro-quote {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .intro-quote.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .intro-quote p {
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--white);
+  }
+
+  .intro-quote p strong {
+    color: var(--red-bright);
+    font-weight: 700;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--red-bright);
+    margin: 0 auto;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--red-bright);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  /* ── WHO IS WALLACE ── */
+  .wallace-section {
+    padding: 6rem 2rem;
+    background: var(--grey);
+  }
+
+  .wallace-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .wallace-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  .wallace-left h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  .wallace-left h2 em {
+    color: var(--red-bright);
+    font-style: normal;
+    display: block;
+  }
+
+  .wallace-left p {
+    color: var(--grey-text);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .wallace-left p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .credential-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .credential-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--grey-text);
+    line-height: 1.5;
+  }
+
+  .credential-list li::before {
+    content: '→';
+    color: var(--red-bright);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  .credential-list li strong {
+    color: var(--white);
+  }
+
+  .wallace-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--grey-mid);
+    border-left: 3px solid var(--red-bright);
+    padding: 1.5rem 2rem;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .stat-card.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .stat-card:nth-child(2) { transition-delay: 0.15s; }
+  .stat-card:nth-child(3) { transition-delay: 0.3s; }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--red-bright);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey-text);
+    margin-top: 0.3rem;
+  }
+
+  .stat-desc {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--grey-text);
+    line-height: 1.6;
+  }
+
+  /* ── MAIN ARGUMENT ── */
+  .argument-section {
+    padding: 8rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .argument-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .argument-section h2 span {
+    color: var(--red-bright);
+  }
+
+  .big-quote {
+    background: var(--grey);
+    border-left: 4px solid var(--gold);
+    padding: 2.5rem 3rem;
+    margin: 3rem 0;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .big-quote.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .big-quote::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.15;
+    position: absolute;
+    top: -1rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+
+  .big-quote p {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    line-height: 1.7;
+    color: var(--white);
+    font-style: italic;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .big-quote .source {
+    margin-top: 1.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .argument-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--grey-text);
+    margin-bottom: 1.5rem;
+  }
+
+  .argument-text strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ── KEY POINTS ── */
+  .key-points {
+    padding: 6rem 2rem;
+    background: var(--grey);
+  }
+
+  .key-points-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .key-points-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .key-points-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+  }
+
+  .key-points-header h2 span { color: var(--red-bright); }
+
+  .points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .point-card {
+    background: var(--black);
+    padding: 2.5rem;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease;
+  }
+
+  .point-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .point-card:nth-child(2) { transition-delay: 0.15s; }
+  .point-card:nth-child(3) { transition-delay: 0.3s; }
+
+  .point-card:hover {
+    border-top-color: var(--red-bright);
+  }
+
+  .point-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--red-bright);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .point-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .point-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--grey-text);
+  }
+
+  .point-text strong { color: var(--white); font-weight: 600; }
+
+  /* ── CONCLUSION ── */
+  .conclusion {
+    padding: 8rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .conclusion h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    margin-bottom: 2rem;
+  }
+
+  .conclusion h2 span { color: var(--red-bright); }
+
+  .conclusion p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--grey-text);
+    margin-bottom: 1.5rem;
+  }
+
+  .conclusion p strong { color: var(--white); font-weight: 600; }
+
+  .conclusion-highlight {
+    background: var(--grey);
+    border: 1px solid var(--grey-mid);
+    border-top: 3px solid var(--red-bright);
+    padding: 2.5rem;
+    margin-top: 3rem;
+    text-align: left;
+  }
+
+  .conclusion-highlight p {
+    font-size: 1rem;
+    color: var(--grey-text);
+    margin-bottom: 0;
+  }
+
+  .conclusion-highlight p strong { color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--grey-mid);
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grey-text);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--grey-mid);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--red-bright); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--grey-text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--red-bright); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    nav { padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">La <span>Vérité</span></div>
+  <ul class="nav-links">
+    <li><a href="#wallace">Daniel B. Wallace</a></li>
+    <li><a href="#argument">L'Argument</a></li>
+    <li><a href="#chapitre1">Chapitre 1</a></li>
+    <li><a href="#chapitre2">Chapitre 2</a></li>
+    <li><a href="#points">Points Clés</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Une réflexion fondée sur les sources chrétiennes elles-mêmes</p>
+  <h1 class="hero-title">
+    La Bible<br>
+    <span>Est-elle</span><br>
+    Corrompue ?
+  </h1>
+  <p class="hero-subtitle">
+    Ce n'est pas une affirmation islamique. C'est ce que reconnaît
+    <strong>Daniel B. Wallace</strong>, l'un des plus grands spécialistes
+    chrétiens de la critique textuelle du Nouveau Testament —
+    et je t'invite à découvrir pourquoi cela change tout.
+  </p>
+  <div class="scroll-hint">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- INTRO QUOTE -->
+<div class="intro-quote" id="intro">
+  <p>
+    Tu m'as partagé des arguments sur la fiabilité de la Bible.
+    Mais en toute honnêteté, je me dois d'aller plus loin —
+    et je vais le faire non pas avec mes propres mots,
+    mais avec ceux d'<strong>un des plus grands savants chrétiens</strong> sur ce sujet.
+  </p>
+  <br>
+  <div class="divider"></div>
+</div>
+
+<!-- WHO IS WALLACE -->
+<section class="wallace-section" id="wallace">
+  <div class="wallace-inner">
+    <div class="wallace-left">
+      <p class="section-label">Qui est-il ?</p>
+      <h2>Daniel B.<br><em>Wallace</em></h2>
+      <p>
+        Wallace n'est pas n'importe qui. Il est reconnu par les milieux académiques chrétiens et séculiers comme
+        <strong>l'une des plus grandes autorités mondiales</strong> en matière de critique textuelle du Nouveau Testament.
+      </p>
+      <p>
+        Il a été l'élève direct de <strong>Bruce Metzger</strong>,
+        unanimement reconnu comme <strong>le plus grand spécialiste mondial de la critique textuelle du 20ème siècle</strong> —
+        une autorité incontestée dont l'œuvre fait encore aujourd'hui référence dans toutes les universités du monde.
+        Wallace est donc en quelque sorte <strong>l'héritier direct</strong> de ce savoir.
+      </p>
+      <ul class="credential-list">
+        <li><strong>Professeur</strong> au Dallas Theological Seminary</li>
+        <li><strong>Fondateur</strong> du CSNTM — Center for the Study of New Testament Manuscripts</li>
+        <li><strong>Élève direct</strong> de Bruce Metzger, le plus grand spécialiste du 20ème siècle</li>
+        <li>Auteur de cours de référence sur la critique textuelle du NT, dont <strong>"The Basics of New Testament Textual Criticism"</strong></li>
+      </ul>
+    </div>
+
+    <div class="wallace-right">
+      <div class="stat-card">
+        <div class="stat-number">5 000+</div>
+        <div class="stat-label">Manuscrits grecs du Nouveau Testament</div>
+        <div class="stat-desc">Et pourtant, <strong>aucun deux ne sont identiques.</strong> Chaque manuscrit contient des variantes par rapport aux autres.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">400 000+</div>
+        <div class="stat-label">Variantes textuelles recensées</div>
+        <div class="stat-desc">C'est le nombre de différences relevées entre tous les manuscrits du Nouveau Testament — un chiffre admis par Wallace lui-même.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">0</div>
+        <div class="stat-label">Manuscrit parfait existant</div>
+        <div class="stat-desc"><strong>Zéro.</strong> Selon Wallace, il n'existe aucun manuscrit parfait. Tous sont corrompus d'une manière ou d'une autre.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN ARGUMENT -->
+<section class="argument-section" id="argument">
+  <p class="section-label" style="text-align:center;">L'Argument Central</p>
+  <h2>Ce que dit <span>Wallace</span> lui-même</h2>
+
+  <div style="background: var(--grey); border: 1px solid var(--grey-mid); border-top: 3px solid var(--gold); padding: 2rem 2.5rem; margin-bottom: 3rem;">
+    <p class="section-label" style="color: var(--gold);">Note importante — Honnêteté intellectuelle</p>
+    <p class="argument-text" style="margin-bottom: 0.8rem;">
+      Je veux être transparent sur ma démarche. Il existe deux grands camps parmi les spécialistes
+      chrétiens de la critique textuelle. D'un côté, des chercheurs comme <strong>David C. Parker</strong>,
+      <strong>Keith Elliott</strong> ou <strong>Ian Moir</strong> qui estiment qu'il est
+      <strong>totalement impossible</strong> de retrouver le texte original de la Bible.
+    </p>
+    <p class="argument-text" style="margin-bottom: 0.8rem;">
+      Je ne m'appuie volontairement <strong>pas</strong> sur ce camp-là — ce serait trop facile.
+    </p>
+    <p class="argument-text" style="margin-bottom: 0;">
+      Je m'appuie uniquement sur <strong>Wallace et Metzger</strong> — ceux qui croient qu'il est
+      <em>possible</em> de restaurer les textes bibliques. Ce sont les <strong>meilleurs défenseurs
+      du christianisme</strong> sur ce sujet, les plus optimistes et les plus qualifiés.
+      Et même eux reconnaissent que tous les manuscrits sont corrompus.
+      
+     
+    </p>
+  </div>
+
+  <p class="argument-text">
+    Dans son cours <strong>"The Basics of New Testament Textual Criticism"</strong>, Daniel B. Wallace partage quelque chose que beaucoup de chrétiens ne connaissent peut-être pas :
+  </p>
+
+  <div class="big-quote">
+    <p>
+      Nous ne possédons pas les manuscrits originaux des auteurs du Nouveau Testament.
+      Tous les manuscrits dont nous disposons sont des copies de copies — et aucune de ces copies
+      n'est parfaite. Chacune contient des erreurs, des modifications, des ajouts ou des omissions.
+    </p>
+    <p class="source">— Daniel B. Wallace, The Basics of New Testament Textual Criticism</p>
+  </div>
+
+  <p class="argument-text">
+    Ce n'est pas une position islamique — c'est un constat académique porté par
+    <strong>un chrétien, spécialiste de la Bible, dans un cadre universitaire officiel.</strong>
+    Cela signifie concrètement que lorsqu'on lit la Bible aujourd'hui, on ne lit pas les mots originaux
+    de Matthieu, Marc, Luc, Jean ou Paul. On lit <strong>une reconstruction</strong> établie à partir
+    de manuscrits qui présentent des différences entre eux — et c'est Wallace lui-même qui le dit.
+  </p>
+
+  <div class="big-quote" style="border-left-color: var(--red-bright);">
+    <p>
+      La discipline de la critique textuelle existe précisément parce que
+      nous ne disposons pas des originaux — et que les copies que nous avons
+      présentent des différences entre elles.
+      Si les manuscrits avaient été parfaitement préservés, cette science
+      n'aurait eu aucune raison d'exister.
+    </p>
+    <p class="source" style="color: var(--red-bright);">— Raisonnement logique découlant des travaux de Wallace</p>
+  </div>
+</section>
+
+<!-- CHAPTER 1 -->
+<section style="padding: 8rem 2rem; max-width: 900px; margin: 0 auto;" id="chapitre1">
+
+  <p class="section-label" style="text-align:center;">Chapitre 1</p>
+  <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); line-height:1.1; margin-bottom:3rem; text-align:center;">
+    Qu'est-ce que la <span style="color:var(--red-bright);">Critique Textuelle</span> ?
+  </h2>
+
+  <p class="argument-text">
+    Avant d'aller plus loin, il est essentiel de définir précisément de quoi on parle.
+    Qu'est-ce que la critique textuelle ? Et pourquoi son existence même est-elle révélatrice ?
+    Laissons <strong>Daniel B. Wallace</strong> répondre à cette question.
+  </p>
+
+  <!-- DEF BLOCK 1 -->
+  <div style="background:var(--grey); border-left: 4px solid var(--red-bright); padding:2.5rem 3rem; margin: 2.5rem 0;">
+    <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Définition n°1 — La Restauration des Originaux</p>
+    <p class="argument-text" style="margin-bottom:0;">
+      Selon Wallace, la critique textuelle est la science qui consiste à
+      <strong>tenter de récupérer les textes originaux</strong> de la Bible.
+      Le mot clé ici est <strong>"tenter"</strong>. Car si ces textes originaux existaient encore,
+      si nous les avions entre les mains, cette science n'aurait tout simplement
+      <strong>aucune raison d'exister.</strong> Le simple fait que cette discipline soit nécessaire
+      est en lui-même la preuve que <strong>nous ne possédons pas les originaux.</strong>
+    </p>
+  </div>
+
+  <!-- DEF BLOCK 2 -->
+  <div style="background:var(--grey); border-left: 4px solid var(--gold); padding:2.5rem 3rem; margin: 2.5rem 0;">
+    <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Définition n°2 — L'Étude des Transmetteurs</p>
+    <p class="argument-text" style="margin-bottom:1rem;">
+      Mais la critique textuelle ne s'arrête pas là. Elle consiste également à
+      <strong>étudier les personnes qui ont transmis la Bible</strong> — les copistes —
+      et à analyser de quelle manière ils ont modifié les textes au fil du temps.
+      Pour cela, les spécialistes prennent en compte :
+    </p>
+    <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; margin-bottom:1rem;">
+      <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+        <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+        Leur <strong style="color:var(--white);">origine religieuse</strong> et leurs croyances théologiques
+      </li>
+      <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+        <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+        Leurs <strong style="color:var(--white);">opinions politiques et sociales</strong> de l'époque
+      </li>
+      <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+        <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+        Leur <strong style="color:var(--white);">statut économique</strong> et leur position dans la société
+      </li>
+      <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+        <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+        Leurs <strong style="color:var(--white);">motivations personnelles</strong> qui ont pu pousser à modifier certains passages
+      </li>
+    </ul>
+    <p class="argument-text" style="margin-bottom:0;">
+      Autrement dit, les spécialistes admettent que les copistes n'étaient pas de simples machines
+      à reproduire des textes. C'étaient des <strong>êtres humains avec des biais, des agendas et des croyances</strong>
+      — et ces éléments ont influencé la manière dont ils ont transmis les Écritures.
+    </p>
+  </div>
+
+  <!-- DEF BLOCK 3 -->
+  <div class="big-quote" style="border-left-color: var(--red-bright);">
+    <p>
+      La restauration d'un texte original est une <strong style="font-style:normal;">entreprise fondamentalement subjective.</strong>
+      Elle revient à une estimation — une reconstruction probabiliste — et non à une certitude.
+      On ne retrouve pas l'original, on en propose une version jugée la plus probable.
+    </p>
+    <p class="source" style="color:var(--red-bright);">— Synthèse des enseignements de Daniel B. Wallace</p>
+  </div>
+
+  <!-- SYNTHESIS -->
+  <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top: 3px solid var(--red-bright); padding:2.5rem; margin-top:3rem;">
+    <p class="section-label" style="color:var(--red-bright); margin-bottom:1.2rem;">Ce que cela implique concrètement</p>
+    <p class="argument-text" style="margin-bottom:1rem;">
+      Résumons ce que Wallace lui-même nous enseigne en trois points irréfutables :
+    </p>
+    <ul style="list-style:none; display:flex; flex-direction:column; gap:1rem;">
+      <li style="display:flex; align-items:flex-start; gap:1.2rem; color:var(--grey-text); font-size:1rem; line-height:1.7;">
+        <span style="color:var(--red-bright); font-family:'Bebas Neue',sans-serif; font-size:1.4rem; flex-shrink:0; line-height:1.2;">1.</span>
+        <span><strong style="color:var(--white);">Il n'existe aucun texte original.</strong> Les autographes des apôtres ont disparu. Ce que nous avons, ce sont des copies humaines et imparfaites.</span>
+      </li>
+      <li style="display:flex; align-items:flex-start; gap:1.2rem; color:var(--grey-text); font-size:1rem; line-height:1.7;">
+        <span style="color:var(--red-bright); font-family:'Bebas Neue',sans-serif; font-size:1.4rem; flex-shrink:0; line-height:1.2;">2.</span>
+        <span><strong style="color:var(--white);">Les manuscrits qui survivent se contredisent les uns les autres.</strong> C'est précisément la raison pour laquelle la critique textuelle a dû être inventée.</span>
+      </li>
+      <li style="display:flex; align-items:flex-start; gap:1.2rem; color:var(--grey-text); font-size:1rem; line-height:1.7;">
+        <span style="color:var(--red-bright); font-family:'Bebas Neue',sans-serif; font-size:1.4rem; flex-shrink:0; line-height:1.2;">3.</span>
+        <span><strong style="color:var(--white);">La restauration du texte est subjective.</strong> Ce n'est pas une science exacte. C'est une estimation humaine, faillible par définition.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- CORRUPTION DEFINITION -->
+  <div style="margin-top:5rem;">
+    <p class="section-label" style="text-align:center; margin-bottom:1rem;">La Définition de la Corruption</p>
+    <h3 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2rem,4vw,3rem); text-align:center; margin-bottom:2rem; line-height:1.1;">
+      Que signifie <span style="color:var(--red-bright);">« Texte Corrompu »</span> ?
+    </h3>
+
+    <p class="argument-text">
+      Lorsque Wallace parle de corruption, il ne s'agit pas d'un terme vague ou d'une accusation subjective.
+      Il s'agit d'une <strong>définition académique précise</strong> qui désigne toute modification —
+      intentionnelle ou accidentelle — apportée à un texte lors de sa transmission.
+      Wallace identifie <strong>5 types de corruptions</strong> qui interviennent dans les manuscrits bibliques.
+    </p>
+
+    <!-- 5 TYPES -->
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin: 2.5rem 0;">
+
+      <div style="background:var(--grey); border-top:3px solid var(--red-bright); padding:2rem;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--red-bright); opacity:0.4; line-height:1;">01</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); margin-bottom:0.8rem; letter-spacing:0.05em;">L'Ajout</div>
+        <p style="font-size:0.9rem; color:var(--grey-text); line-height:1.7;">Des mots, des phrases ou des versets entiers sont <strong style="color:var(--white);">ajoutés</strong> au texte original. Ces insertions n'existaient pas dans les premières copies.</p>
+      </div>
+
+      <div style="background:var(--grey); border-top:3px solid var(--red-bright); padding:2rem;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--red-bright); opacity:0.4; line-height:1;">02</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); margin-bottom:0.8rem; letter-spacing:0.05em;">L'Omission</div>
+        <p style="font-size:0.9rem; color:var(--grey-text); line-height:1.7;">Des mots, des phrases ou des passages sont <strong style="color:var(--white);">supprimés</strong> — volontairement ou par erreur de copie — faisant disparaître du contenu original.</p>
+      </div>
+
+      <div style="background:var(--grey); border-top:3px solid var(--red-bright); padding:2rem;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--red-bright); opacity:0.4; line-height:1;">03</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); margin-bottom:0.8rem; letter-spacing:0.05em;">La Modification</div>
+        <p style="font-size:0.9rem; color:var(--grey-text); line-height:1.7;">Le texte est <strong style="color:var(--white);">altéré</strong> dans sa formulation — une reformulation qui change subtilement le sens d'un passage sans en supprimer ou ajouter de contenu apparent.</p>
+      </div>
+
+      <div style="background:var(--grey); border-top:3px solid var(--gold); padding:2rem;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--gold); opacity:0.4; line-height:1;">04</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); margin-bottom:0.8rem; letter-spacing:0.05em;">La Substitution</div>
+        <p style="font-size:0.9rem; color:var(--grey-text); line-height:1.7;">Un mot ou plusieurs mots sont <strong style="color:var(--white);">remplacés</strong> par d'autres. Ce type de corruption peut aller du changement d'une seule lettre jusqu'à la substitution de plusieurs mots. C'est le type le plus insidieux car il peut passer totalement inaperçu.</p>
+      </div>
+
+      <div style="background:var(--grey); border-top:3px solid var(--red-bright); padding:2rem;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--red-bright); opacity:0.4; line-height:1;">05</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); margin-bottom:0.8rem; letter-spacing:0.05em;">Le Changement Total</div>
+        <p style="font-size:0.9rem; color:var(--grey-text); line-height:1.7;">Le passage est <strong style="color:var(--white);">entièrement réécrit</strong>. Un remplacement qui peut concerner jusqu'à 12 mots ou versets d'un coup — modifiant radicalement le sens théologique du texte.</p>
+      </div>
+
+    </div>
+
+    <!-- MARC 16 EXAMPLE -->
+    <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem 3rem; margin:2.5rem 0;">
+      <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Exemple Concret — Marc 16:9-20</p>
+      <p class="argument-text" style="margin-bottom:1rem;">
+        Wallace lui-même cite le cas de <strong>Marc 16:9-20</strong> comme exemple frappant de changement total.
+        Ce passage — qui inclut la narration de la <strong>résurrection de Jésus</strong> —
+        est composé de <strong>12 versets entiers</strong> qui ont été ajoutés au texte.
+      </p>
+      <p class="argument-text" style="margin-bottom:0;">
+        Ces versets sont <strong>absents des manuscrits les plus anciens et les plus fiables.</strong>
+        Autrement dit, l'un des passages les plus fondamentaux de la théologie chrétienne —
+        la résurrection — repose sur un ajout tardif que les spécialistes chrétiens eux-mêmes
+        reconnaissent comme n'étant probablement pas d'origine. C'est Wallace lui-même qui le dit.
+        
+      </p>
+    </div>
+
+    <!-- EXAMPLE LORD/WORD -->
+    <div style="margin-top:4rem;">
+      <p class="section-label" style="text-align:center; margin-bottom:1rem;">La Gravité d'un Simple Changement</p>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(1.8rem,3.5vw,2.8rem); text-align:center; margin-bottom:2rem; line-height:1.1;">
+        Que peut changer <span style="color:var(--red-bright);">une seule lettre</span> ?
+      </h3>
+
+      <p class="argument-text">
+        On pourrait être tenté de minimiser ces corruptions en pensant qu'un simple changement de lettre
+        ou de mot ne peut pas vraiment modifier le sens d'un texte sacré. Voici un exemple concret
+        qui démontre le contraire de manière implacable.
+      </p>
+
+      <!-- EXAMPLE 1 -->
+      <div style="background:var(--grey); border:1px solid var(--grey-mid); padding:2.5rem; margin:2rem 0;">
+        <p class="section-label" style="color:var(--gold); margin-bottom:1.5rem;">Exemple 1 — Substitution d'une seule lettre</p>
+
+        <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:1.5rem; align-items:center; margin-bottom:1.5rem;">
+          <div style="background:var(--black); padding:1.5rem; text-align:center;">
+            <p style="font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--grey-text); margin-bottom:0.8rem;">Texte original</p>
+            <p style="font-size:1.1rem; line-height:1.8; color:var(--white);">The <span style="color:var(--gold); font-weight:700;">Lord</span> of the land gave his word to me</p>
+          </div>
+          <div style="text-align:center; color:var(--red-bright); font-family:'Bebas Neue',sans-serif; font-size:2rem;">→</div>
+          <div style="background:var(--black); padding:1.5rem; text-align:center; border:1px solid var(--red-bright);">
+            <p style="font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--red-bright); margin-bottom:0.8rem;">Après substitution (L → W)</p>
+            <p style="font-size:1.1rem; line-height:1.8; color:var(--white);">The <span style="color:var(--red-bright); font-weight:700;">Word</span> of the land gave his word to me</p>
+          </div>
+        </div>
+
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7;">
+          En remplaçant uniquement le <strong style="color:var(--white);">« L » de "Lord" par un « W »</strong>,
+          on passe de <strong style="color:var(--gold);">"Lord"</strong> (le Seigneur — Dieu lui-même)
+          à <strong style="color:var(--red-bright);">"Word"</strong> (un mot, une parole ordinaire).
+          Une seule lettre. Un sens radicalement différent.
+        </p>
+      </div>
+
+      <!-- EXAMPLE 2 JOHN 1:1 -->
+      <div style="background:var(--grey); border:1px solid var(--grey-mid); padding:2.5rem; margin:2rem 0;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1.5rem;">Exemple 2 — Application sur Jean 1:1</p>
+
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; margin-bottom:1.5rem;">
+          Appliquons maintenant cette même substitution à l'un des versets les plus importants
+          de toute la Bible — <strong style="color:var(--white);">Jean 1:1</strong> — qui fonde
+          la doctrine de la divinité du Christ dans le christianisme.
+        </p>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+          <div style="background:var(--black); padding:2rem;">
+            <p style="font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Version originale</p>
+            <p style="font-size:1rem; line-height:1.9; color:var(--white); font-style:italic;">
+              "In the beginning was the <span style="color:var(--gold); font-weight:700; font-style:normal;">Word</span>,<br>
+              and the <span style="color:var(--gold); font-weight:700; font-style:normal;">Word</span> was with God,<br>
+              and the <span style="color:var(--gold); font-weight:700; font-style:normal;">Word</span> was God."
+            </p>
+          </div>
+          <div style="background:var(--black); padding:2rem; border:1px solid var(--red-bright);">
+            <p style="font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--red-bright); margin-bottom:1rem;">Après substitution (Word → Lord)</p>
+            <p style="font-size:1rem; line-height:1.9; color:var(--white); font-style:italic;">
+              "In the beginning was the <span style="color:var(--red-bright); font-weight:700; font-style:normal;">Lord</span>,<br>
+              and the <span style="color:var(--red-bright); font-weight:700; font-style:normal;">Lord</span> was with God,<br>
+              and the <span style="color:var(--red-bright); font-weight:700; font-style:normal;">Lord</span> was God."
+            </p>
+          </div>
+        </div>
+
+        <div style="background:var(--black); border-left:3px solid var(--red-bright); padding:1.5rem 2rem;">
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; margin-bottom:0.8rem;">
+            <strong style="color:var(--white);">"Word"</strong> dans le texte original renvoie au concept grec du
+            <strong style="color:var(--white);">Logos</strong> — la Parole divine incarnée, concept philosophique
+            et théologique précis qui désigne le Christ comme entité distincte et préexistante.
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; margin-bottom:0;">
+            En le remplaçant par <strong style="color:var(--red-bright);">"Lord"</strong> (le Seigneur),
+            toute cette dimension théologique du Logos <strong style="color:var(--white);">disparaît complètement.</strong>
+            Le sens du verset est fondamentalement altéré — et pourtant, visuellement,
+            la phrase paraît presque identique. <strong style="color:var(--white);">C'est précisément ce qui rend
+            la substitution si dangereuse.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- EXAMPLE 3 PÈRE/JUDAS -->
+      <div style="background:var(--grey); border:1px solid var(--grey-mid); padding:2.5rem; margin:2rem 0;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1.5rem;">Exemple 3 — La Substitution d'un mot entier</p>
+
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; margin-bottom:1.5rem;">
+          Nous venons de voir qu'une seule lettre suffit à bouleverser un verset entier.
+          Mais qu'arrive-t-il lorsque c'est <strong style="color:var(--white);">un mot complet</strong> qui est substitué ?
+          L'impact est alors d'une tout autre dimension.
+        </p>
+
+        <div style="background:var(--black); border-left:3px solid var(--gold); padding:2rem; margin-bottom:1.5rem;">
+          <p style="font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Le cas "Père" remplacé par "Judas"</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; margin-bottom:1rem;">
+            Dans la Bible, le mot <strong style="color:var(--white);">"Père"</strong> désigne Dieu dans de nombreux passages fondamentaux.
+            Imaginons maintenant qu'un copiste — intentionnellement ou non — remplace ce mot
+            par le nom de <strong style="color:var(--red-bright);">"Judas"</strong>.
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; margin-bottom:0;">
+            Le résultat est saisissant : dans plusieurs de ces passages,
+            <strong style="color:var(--white);">Judas se retrouverait élevé au rang de divinité.</strong>
+            Un simple traître, l'un des personnages les plus condamnés de toute la Bible,
+            deviendrait subitement un être divin — uniquement à cause du changement d'un seul mot.
+          </p>
+        </div>
+
+        <div style="background:var(--black); border-left:3px solid var(--red-bright); padding:2rem;">
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; margin-bottom:0;">
+            Ce n'est pas un cas hypothétique fantaisiste. C'est précisément le type de corruption
+            que Wallace décrit dans sa 4ème catégorie — <strong style="color:var(--white);">la substitution.</strong>
+            Et si cela peut se produire avec un mot aussi central que <strong style="color:var(--white);">"Père"</strong>,
+            qu'en est-il de tous les autres mots qui ont pu être modifiés dans les manuscrits
+            sans que nous le sachions, faute d'avoir les textes originaux pour comparer ?
+          </p>
+        </div>
+      </div>
+
+      <!-- CONCLUSION OF EXAMPLES -->
+      <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:2.5rem; margin-top:2rem;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">La Conclusion qui s'impose</p>
+        <p class="argument-text" style="margin-bottom:1rem;">
+          Une lettre transforme le sens d'un verset. Un mot entier peut transformer un traître en Dieu.
+          Et Wallace lui-même confirme que <strong>12 versets entiers ont été ajoutés, substitués
+          et corrompus</strong> dans les manuscrits de la Bible que nous possédons aujourd'hui —
+          notamment dans Marc 16:9-20 qui inclut la résurrection de Jésus.
+        </p>
+        <p class="argument-text" style="margin-bottom:1rem;">
+          Face à tout cela, une question s'impose d'elle-même :
+          <strong>si ce n'est pas de la corruption, qu'est-ce que c'est ?</strong>
+        </p>
+        <p class="argument-text" style="margin-bottom:0;">
+          Et rappelons-le une dernière fois : tout cela ne vient pas d'une source islamique,
+          ni d'un adversaire du christianisme. Cela vient de
+          <strong>Daniel B. Wallace — le meilleur défenseur de la fiabilité biblique —
+          qui l'enseigne lui-même</strong> dans ses cours académiques officiels.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- CHAPTER 2 -->
+<section style="padding: 8rem 2rem;" id="chapitre2">
+  <div style="max-width: 900px; margin: 0 auto;">
+
+    <p class="section-label" style="text-align:center;">Chapitre 2</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); line-height:1.1; margin-bottom:1rem; text-align:center;">
+      400 000 à 500 000 <span style="color:var(--red-bright);">Variantes</span>
+    </h2>
+    <h3 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(1.3rem,2.5vw,2rem); text-align:center; color:var(--grey-text); font-weight:400; margin-bottom:4rem;">
+      Et ce n'était pas des erreurs
+    </h3>
+
+    <!-- PARTIE 1 — LE CHIFFRE -->
+    <div style="margin-bottom:5rem;">
+      <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Partie 1 — L'ampleur des variantes</p>
+
+      <p class="argument-text">
+        Daniel B. Wallace est formel : les manuscrits du Nouveau Testament contiennent entre
+        <strong>400 000 et 500 000 variantes</strong>. Mais ce chiffre seul ne suffit pas à mesurer
+        l'ampleur réelle du problème. Wallace va plus loin en précisant quelque chose de remarquable :
+        en divisant le nombre total de variantes par le nombre de mots que contient le Nouveau Testament,
+        on obtient une moyenne de <strong>2,5 variantes pour chaque mot.</strong>
+      </p>
+
+      <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:3rem; text-align:center; margin:2.5rem 0;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1.5rem;">Ce que cela signifie concrètement</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; text-align:center;">
+          <div style="background:var(--black); padding:2rem;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:4rem; color:var(--red-bright); line-height:1;">400 000</div>
+            <div style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey-text); margin-top:0.5rem;">variantes minimum recensées</div>
+          </div>
+          <div style="background:var(--black); padding:2rem;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:4rem; color:var(--red-bright); line-height:1;">2,5</div>
+            <div style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey-text); margin-top:0.5rem;">variantes par mot du Nouveau Testament</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="argument-text">
+        Pour mesurer le poids de ce chiffre, il suffit de se rappeler ce que nous avons démontré
+        au chapitre précédent. Changer <strong>une seule lettre</strong> peut transformer le sens
+        d'un verset fondamental comme Jean 1:1. Changer <strong>un seul mot</strong> peut élever
+        un traître au rang de divinité. Or ici, nous ne parlons pas d'une lettre ni d'un mot —
+        nous parlons de <strong>2,5 changements en moyenne pour chaque mot</strong> du Nouveau Testament.
+        La question n'est plus de savoir si le texte a été modifié. Elle est de savoir
+        dans quelle mesure il l'a été.
+      </p>
+    </div>
+
+    <!-- PARTIE 2 — INTENTIONNEL -->
+    <div style="margin-bottom:3rem;">
+      <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Partie 2 — Des changements délibérés et non des erreurs</p>
+
+      <p class="argument-text">
+        Face à ce chiffre, certains avancent que ces variantes ne seraient que de simples erreurs
+        d'inattention de la part des copistes — des fautes anodines sans intention particulière.
+        Wallace lui-même réfute cette idée. Voici ce qu'il révèle.
+      </p>
+
+      <!-- COPIES INCOHÉRENTES -->
+      <div style="background:var(--grey); border-left:4px solid var(--gold); padding:2.5rem; margin:2rem 0;">
+        <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Les évangiles se copiaient entre eux — de manière incohérente</p>
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+          Wallace révèle que <strong style="color:var(--white);">Matthieu et Luc ont copié depuis Marc.</strong>
+          À première vue, cela peut sembler anodin. Mais réfléchissons à ce que cela implique.
+        </p>
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+          Matthieu était un <strong style="color:var(--white);">disciple direct de Jésus</strong> —
+          il était présent, il a vécu les événements. Marc, lui, était l'élève de Pierre,
+          et est probablement né après Matthieu. Comment un témoin direct des faits
+          aurait-il pu copier depuis quelqu'un qui n'était pas là ?
+          <strong style="color:var(--white);">C'est une incohérence que Wallace lui-même met en lumière.</strong>
+        </p>
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+          Cela signifie que ces évangiles <strong style="color:var(--white);">ne sont très probablement pas
+          écrits par ceux à qui on les attribue.</strong> Et si l'attribution est fausse,
+          on est en droit de s'interroger sur la fiabilité de leur contenu.
+        </p>
+      </div>
+
+      <!-- HARMONISATION INTENTIONNELLE -->
+      <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Les scribes harmonisaient intentionnellement les contradictions</p>
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+          Wallace explique que lorsqu'un scribe copiait un évangile et trouvait un passage
+          qui <strong style="color:var(--white);">contredisait un autre évangile</strong>,
+          sa réaction naturelle était de corriger cette contradiction.
+          Non par erreur — mais <strong style="color:var(--white);">délibérément.</strong>
+        </p>
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+          La motivation était profondément religieuse : ces scribes croyaient fermement que
+          Matthieu, Marc, Luc et Jean transmettaient les <strong style="color:var(--white);">paroles
+          inspirées de Dieu.</strong> Or des textes inspirés par Dieu ne peuvent pas se contredire.
+          Donc quand une contradiction apparaissait, ils la supprimaient —
+          en modifiant le texte pour que tout s'aligne.
+        </p>
+        <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+          Ce ne sont donc pas des fautes d'inattention.
+          Ce sont des <strong style="color:var(--white);">modifications intentionnelles,
+          motivées par des convictions religieuses</strong> — ce qui correspond exactement
+          à la définition académique de la corruption des textes.
+        </p>
+      </div>
+
+      <!-- PARTIE 3 — LES MEILLEURS MANUSCRITS -->
+      <div style="margin-bottom:3rem;">
+        <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Partie 3 — Et les premiers manuscrits alors ?</p>
+
+        <p class="argument-text">
+          Face aux 400 000 à 500 000 variantes, certains avancent un dernier argument :
+          ces variantes s'expliqueraient par le nombre massif de manuscrits tardifs,
+          peu fiables par nature. Les <strong>premiers manuscrits</strong> — les plus anciens,
+          les plus proches des originaux — seraient eux parfaitement fiables
+          et suffiraient à établir le texte authentique.
+          Ce serait donc ces manuscrits qui nous "sauveraient" de toute cette confusion.
+        </p>
+
+        <div style="background:var(--grey); border-left:4px solid var(--gold); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">L'objection chrétienne</p>
+          <p style="font-size:1.05rem; color:var(--white); line-height:1.8; font-style:italic;">
+            "Les 400 000 variantes viennent des manuscrits tardifs et peu fiables.
+            Les premiers manuscrits, eux, sont solides. C'est sur eux qu'on doit se baser
+            et c'est eux qui prouvent la fiabilité du texte biblique."
+          </p>
+        </div>
+
+        <p class="argument-text">
+          C'est précisément ici que Wallace intervient avec une déclaration qui mérite toute notre attention.
+        </p>
+
+        <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1.5rem;">Ce que Wallace dit des meilleurs manuscrits</p>
+
+          <div style="background:var(--black); padding:2rem; margin-bottom:1.5rem; text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:5rem; color:var(--red-bright); line-height:1;">4 à 6</div>
+            <div style="font-size:0.8rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--grey-text); margin-top:0.5rem;">changements différents par chapitre</div>
+            <div style="font-size:0.75rem; color:var(--grey-text); margin-top:0.8rem; font-style:italic;">dans les manuscrits les plus anciens — selon Daniel B. Wallace lui-même</div>
+          </div>
+
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Wallace lui-même affirme que les manuscrits les plus anciens —
+            ceux qui sont censés être <strong style="color:var(--white);">les meilleurs,
+            les plus fiables, les plus proches des originaux</strong> —
+            contiennent entre <strong style="color:var(--white);">4 et 6 changements
+            différents par chapitre.</strong>
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Ce ne sont donc pas les manuscrits tardifs et imparfaits dont il parle ici.
+            Ce sont <strong style="color:var(--white);">les meilleurs manuscrits disponibles</strong> —
+            ceux que les chrétiens présentent comme leur argument le plus solide —
+            et même eux contiennent des dizaines de changements à travers leurs chapitres.
+          </p>
+        </div>
+
+        <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Ce que cela implique</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Si les <strong style="color:var(--white);">meilleurs manuscrits</strong> contiennent
+            déjà 4 à 6 changements par chapitre — et que nous parlons ici de milliers de chapitres
+            à travers l'ensemble du Nouveau Testament — nous parlons de
+            <strong style="color:var(--white);">milliers de différences</strong>
+            dans ce qui est censé être le fondement le plus solide du texte biblique.
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Et tout cela est établi non pas par un adversaire du christianisme,
+            mais par <strong style="color:var(--white);">Daniel B. Wallace</strong> —
+             — <strong style="color:var(--white);">la meilleure
+            personne que le christianisme académique puisse présenter pour défendre
+            la fiabilité de ses textes.</strong> Si même lui arrive à ce constat,
+            l'argument des "premiers manuscrits sauveurs" ne tient tout simplement pas.
+          </p>
+        </div>
+      </div>
+
+      <!-- PARTIE 4 — 25% CHANGEMENTS SIGNIFICATIFS -->
+      <div style="margin-bottom:3rem;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Partie 4 — 100 000 corruptions qui changent le sens</p>
+
+        <p class="argument-text">
+          Nous avons établi que les manuscrits contiennent entre 400 000 et 500 000 variantes.
+          Mais Wallace va encore plus loin avec une précision qui rend cet argument définitif.
+        </p>
+
+        <!-- CHIFFRES CLÉS -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:2.5rem 0;">
+          <div style="background:var(--grey); border-top:3px solid var(--red-bright); padding:2.5rem; text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:4rem; color:var(--red-bright); line-height:1;">25%</div>
+            <div style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey-text); margin-top:0.5rem; margin-bottom:1rem;">des variantes totales</div>
+            <p style="font-size:0.9rem; color:var(--grey-text); line-height:1.7;">
+              Plus d'un quart de toutes les variantes <strong style="color:var(--white);">changent le sens du texte de manière significative</strong> — ce sont les mots mêmes de Wallace.
+            </p>
+          </div>
+          <div style="background:var(--grey); border-top:3px solid var(--red-bright); padding:2.5rem; text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:4rem; color:var(--red-bright); line-height:1;">100 000+</div>
+            <div style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey-text); margin-top:0.5rem; margin-bottom:1rem;">corruptions explicites</div>
+            <p style="font-size:0.9rem; color:var(--grey-text); line-height:1.7;">
+              C'est le nombre de changements qui <strong style="color:var(--white);">ne sont pas des textes originaux</strong> et qui modifient significativement le message transmis.
+            </p>
+          </div>
+        </div>
+
+        <div style="background:var(--grey); border-top:3px solid var(--gold); padding:2.5rem; text-align:center; margin:2rem 0;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:4rem; color:var(--gold); line-height:1;">4 000</div>
+          <div style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey-text); margin-top:0.5rem; margin-bottom:1rem;">changements doctrinaux</div>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.7; max-width:600px; margin:0 auto;">
+            Parmi ces 100 000, Wallace identifie <strong style="color:var(--white);">4 000 changements</strong> qui affectent directement la capacité à représenter les textes originaux — des modifications qui touchent au cœur même du message théologique que le texte est censé transmettre.
+          </p>
+        </div>
+
+        <!-- MISE EN PERSPECTIVE -->
+        <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Remettons cela en perspective</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Nous avons démontré au Chapitre 1 que changer <strong style="color:var(--white);">une seule lettre</strong> suffit à transformer le sens d'un verset aussi fondamental que Jean 1:1. Que changer <strong style="color:var(--white);">un seul mot</strong> peut élever un traître au rang de divinité.
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Or Wallace nous dit maintenant qu'il existe <strong style="color:var(--white);">plus de 100 000 changements</strong> qui modifient le sens du texte de manière significative. Et parmi eux, <strong style="color:var(--white);">4 000 changements</strong> qui affectent directement la représentation des textes originaux.
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Si une lettre peut faire tout cela — <strong style="color:var(--white);">qu'est-ce que 100 000 changements significatifs impliquent pour l'intégrité du texte biblique dans son ensemble ?</strong> La réponse s'impose d'elle-même.
+          </p>
+        </div>
+
+        <!-- RAPPEL WALLACE -->
+        <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:2.5rem; margin-top:2rem;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Et qui nous dit tout cela ?</p>
+          <p style="font-size:1rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Ce n'est pas une affirmation islamique. Ce n'est pas un argument construit pour attaquer la Bible. C'est <strong style="color:var(--white);">Daniel B. Wallace</strong> <strong style="color:var(--white);">la meilleure personne que le christianisme académique puisse présenter pour défendre la fiabilité de ses textes</strong> — qui l'enseigne lui-même dans ses cours. Quand le meilleur défenseur d'une cause admet ces chiffres, il n'y a plus de place pour le doute.
+          </p>
+        </div>
+      </div>
+
+      <!-- PARTIE 5 — LES CORRUPTIONS AFFECTENT LA DOCTRINE -->
+      <div style="margin-bottom:3rem;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Partie 5 — Des corruptions qui affectent directement la doctrine</p>
+
+        <p class="argument-text">
+          Certains affirment encore que ces variantes et corruptions ne touchent pas
+          la doctrine chrétienne. Voici des exemples concrets et irréfutables qui démontrent
+          le contraire — et qui sont <strong>reconnus par les savants chrétiens eux-mêmes.</strong>
+          La grande majorité des fidèles l'ignore totalement, alors même que les spécialistes
+          qui défendent la Bible corps et âme en sont pleinement conscients.
+        </p>
+
+        <!-- 1 JEAN 5:7 -->
+        <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">1 Jean 5:7 — Le verset de la Trinité qui n'existait pas</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Ce verset — l'un des plus utilisés pour défendre la doctrine de la Trinité —
+            <strong style="color:var(--white);">n'existait pas avant le 14ème siècle.</strong>
+            Il est absent de tous les premiers manuscrits. C'est un ajout tardif reconnu
+            par les savants chrétiens eux-mêmes.
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            La question mérite d'être posée avec honnêteté : comment affirmer que les corruptions
+            n'affectent pas la doctrine chrétienne quand <strong style="color:var(--white);">
+            l'un des versets les plus utilisés pour défendre la Trinité est lui-même une addition tardive</strong>
+            absente de tous les premiers manuscrits ? C'est un fait reconnu par les spécialistes chrétiens eux-mêmes.
+          </p>
+        </div>
+
+        <!-- MARC 16:9-20 -->
+        <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Marc 16:9-20 — La résurrection absente des premiers manuscrits</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Ce passage est absent des premiers manuscrits — et pourtant il traite de sujets
+            doctrinaux absolument fondamentaux :
+          </p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; margin-bottom:1rem;">
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--red-bright); font-weight:700; flex-shrink:0;">→</span>
+              <span>La <strong style="color:var(--white);">résurrection de Jésus</strong></span>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--red-bright); font-weight:700; flex-shrink:0;">→</span>
+              <span>Le <strong style="color:var(--white);">message universel</strong> du christianisme — pour toute l'humanité et non uniquement pour les fils d'Israël, ce qui contredit d'autres versets de la Bible</span>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--red-bright); font-weight:700; flex-shrink:0;">→</span>
+              <span>Jésus <strong style="color:var(--white);">assis à la droite de Dieu</strong></span>
+            </li>
+          </ul>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Face à tout cela, il devient difficile de soutenir honnêtement
+            que ces variantes n'ont aucun impact sur la doctrine chrétienne.
+            Les faits parlent d'eux-mêmes.
+          </p>
+        </div>
+
+        <!-- JEAN 8:1-11 -->
+        <div style="background:var(--grey); border-left:4px solid var(--gold); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Jean 8:1-11 — La femme adultère et ses implications doctrinales</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            L'histoire de la femme adultère est elle aussi absente des premiers manuscrits.
+            Pourtant ses implications doctrinales sont considérables :
+          </p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; margin-bottom:0;">
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+              <span>Elle affirme que <strong style="color:var(--white);">Jésus est sans péché</strong></span>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+              <span>Elle suggère qu'il n'est <strong style="color:var(--white);">plus nécessaire de suivre les lois de Moïse</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- MATTHIEU 28:18 -->
+        <div style="background:var(--grey); border-left:4px solid var(--gold); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Matthieu 28:18 — Le verset de la Trinité qui ne prouve pas la Trinité</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Ce verset est régulièrement utilisé pour défendre la doctrine de la Trinité.
+            Mais les savants chrétiens eux-mêmes le jugent problématique pour deux raisons :
+          </p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; margin-bottom:1rem;">
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+              <span>Il ne dit nulle part que le Père, le Fils et le Saint-Esprit sont <strong style="color:var(--white);">un seul être, co-égaux et co-éternels</strong> — ce qu'exige pourtant la définition trinitaire</span>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+              <span>Les disciples baptisaient <strong style="color:var(--white);">uniquement au nom de Jésus</strong> — comme en Actes 2:38 et en plusieurs autres endroits — contredisant directement ce verset</span>
+            </li>
+          </ul>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            La doctrine chrétienne telle qu'on la connaît aujourd'hui a besoin de ces versets
+            pour que tout s'aligne. Mais la réalité est que
+            <strong style="color:var(--white);">ces versets ne sont pas présents dans les premiers manuscrits.</strong>
+          </p>
+        </div>
+
+        <!-- CODEX -->
+        <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Absents des meilleurs manuscrits</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Tous ces versets sont absents des manuscrits les plus anciens et les plus fiables —
+            le <strong style="color:var(--white);">Codex Sinaiticus</strong> et le
+            <strong style="color:var(--white);">Codex Vaticanus</strong> —
+            censés être les meilleures sources disponibles. Ce n'est pas un hasard :
+            ces additions sont arrivées progressivement et délibérément pour développer
+            et consolider <strong style="color:var(--white);">la doctrine chrétienne telle
+            qu'on la connaît aujourd'hui.</strong>
+          </p>
+        </div>
+
+        <!-- CITATION WALLACE AMUSANTE -->
+        <div style="background:var(--grey); border-left:4px solid var(--gold); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Une précision assez marrante</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Daniel B. Wallace a lui-même
+            déclaré que <strong style="color:var(--white);">son passage préféré de la Bible
+            n'est pas dans la Bible.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- PARTIE 6 — METZGER, COMFORT ET LES PÈRES DE L'ÉGLISE -->
+      <div style="margin-bottom:3rem;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Partie 6 — Les savants chrétiens et les Pères de l'Église confirment</p>
+
+        <p class="argument-text">
+          Ces corruptions ne sont pas seulement reconnues par des spécialistes modernes.
+          Elles l'étaient déjà par les <strong>Pères de l'Église</strong> eux-mêmes —
+          ceux qui vivaient aux 2ème et 3ème siècles et qui ont transmis ces textes.
+        </p>
+
+        <!-- METZGER -->
+        <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Bruce Metzger — Commentaire sur le Nouveau Testament grec</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Metzger — le maître de Wallace, unanimement reconnu comme le plus grand
+            spécialiste de la critique textuelle du 20ème siècle — affirme dans son
+            commentaire sur le Nouveau Testament grec que
+            <strong style="color:var(--white);">Marc 16:9-20 n'existe pas dans les manuscrits</strong>
+            et ne correspond pas au style, au vocabulaire ni au ton du reste des évangiles.
+          </p>
+
+          <!-- METZGER QUOTE IMAGE -->
+          <div style="background:var(--black); border:1px solid var(--grey-mid); padding:2rem; text-align:center;">
+            <p style="font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Bruce Metzger — The New Testament: Its Background, Growth, and Content</p>
+            <p style="font-size:1.05rem; color:var(--white); line-height:1.8; font-style:italic;">
+              "It is a fact that the four Gospels are strictly anonymous. The names they bear were attached to them at a later date."
+            </p>
+          </div>
+        </div>
+
+        <!-- PHILIP COMFORT -->
+        <div style="background:var(--grey); border-left:4px solid var(--gold); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Philip Comfort — Commentaire des manuscrits du Nouveau Testament</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Philip Comfort révèle dans son commentaire qu'il existe
+            <strong style="color:var(--white);">5 fins différentes du chapitre de Marc</strong> —
+            inconnues de plusieurs Pères de l'Église, notamment
+            <strong style="color:var(--white);">Clément, Origène d'Alexandrie et Cyprien</strong>,
+            qui ne connaissaient pas la longue fin de Marc. Nous avons donc leurs propres écrits
+            confirmant qu'ils ne la connaissaient pas.
+          </p>
+
+          <!-- COMFORT QUOTE IMAGE -->
+          <div style="background:var(--black); border:1px solid var(--grey-mid); padding:2rem; text-align:center;">
+            <p style="font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Philip Comfort — The Quest for the Original Text of the New Testament</p>
+            <p style="font-size:1.05rem; color:var(--white); line-height:1.8; font-style:italic;">
+              "The four Gospels are internally anonymous — the authors do not identify themselves. However, the titles were attached to them at a very early stage to distinguish one from another as they began to circulate."
+            </p>
+          </div>
+        </div>
+
+        <!-- ORIGÈNE -->
+        <div style="background:var(--grey); border-left:4px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Origène d'Alexandrie (185–253 CE) — Le premier grand spécialiste chrétien</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Origène est considéré comme <strong style="color:var(--white);">le premier et le plus important
+            savant chrétien en critique textuelle.</strong> Dans son commentaire de Matthieu,
+            il écrit que les différences au sein des manuscrits sont devenues nombreuses
+            <strong style="color:var(--white);">"à cause de la négligence de certains copistes
+            ou de quelques audacieux qui osent ajouter ou enlever ce qu'ils pensent
+            être correct."</strong>
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Ce témoignage est particulièrement dévastateur : Origène parle au
+            <strong style="color:var(--white);">début du 3ème siècle</strong> —
+            donc <strong style="color:var(--white);">avant</strong> le Codex Sinaiticus
+            et le Codex Vaticanus. La corruption ne date pas des manuscrits tardifs.
+            Elle a commencé <strong style="color:var(--white);">bien avant</strong>
+            les plus anciens manuscrits que nous possédons.
+          </p>
+        </div>
+
+        <!-- 2ÈME SIÈCLE -->
+        <div style="background:var(--grey); border-left:4px solid var(--gold); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--gold); margin-bottom:1rem;">Les Pères de l'Église du 2ème siècle</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Encore plus tôt, trois Pères de l'Église du 2ème siècle attestent de ces corruptions :
+          </p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; margin-bottom:1rem;">
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+              <span><strong style="color:var(--white);">Denys de Corinthe</strong> (2ème siècle)</span>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+              <span><strong style="color:var(--white);">Irénée de Lyon</strong> (2ème siècle)</span>
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:1rem; color:var(--grey-text); font-size:0.95rem; line-height:1.6;">
+              <span style="color:var(--gold); font-weight:700; flex-shrink:0;">→</span>
+              <span><strong style="color:var(--white);">Tertullien</strong> (2ème siècle)</span>
+            </li>
+          </ul>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Ces trois Pères de l'Église citent des sectes hérétiques qui
+            <strong style="color:var(--white);">modifiaient délibérément les textes</strong> —
+            changeant les mots et les écrits des scribes. La corruption est donc attestée
+            dès le 2ème siècle — bien avant tout ce que nous avons évoqué jusqu'ici.
+          </p>
+        </div>
+
+        <!-- CE QUE LA CRITIQUE TEXTUELLE RESTAURE -->
+        <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:2.5rem; margin:2rem 0;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Ce que la critique textuelle restaure réellement</p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Un point essentiel est souvent ignoré : la critique textuelle ne restaure pas
+            les paroles de Jésus sur terre. Elle restaure essentiellement
+            <strong style="color:var(--white);">l'Évangile de Marc</strong> —
+            parce que Matthieu et Luc ont copié depuis Marc, c'est donc Marc
+            que les spécialistes cherchent à reconstituer.
+          </p>
+          <p style="font-size:0.95rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Et comme l'admettent Bruce Metzger et Philip Comfort —
+            deux des plus grands défenseurs chrétiens de ces textes —
+            <strong style="color:var(--white);">les auteurs des évangiles sont anonymes.</strong>
+            Les noms qui leur sont attribués ont été ajoutés après coup.
+            Ce n'est donc pas Matthieu qui a écrit Matthieu, ni Marc qui a écrit Marc.
+            Ce sont des textes anonymes dont on ne connaît pas les véritables auteurs.
+          </p>
+        </div>
+
+        <!-- CONCLUSION FINALE CHAPITRE 2 -->
+        <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:2.5rem; margin-top:3rem;">
+          <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Ce que tout cela établit définitivement</p>
+          <p style="font-size:1rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Les corruptions dans les manuscrits bibliques ne sont pas des détails secondaires.
+            Elles touchent des questions doctrinales fondamentales —
+            la Trinité, la résurrection, la divinité de Jésus, l'universalité du message chrétien.
+            Des versets qui fondent ces doctrines sont absents des premiers manuscrits —
+            et les savants chrétiens eux-mêmes le reconnaissent clairement.
+          </p>
+          <p style="font-size:1rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+            Ces corruptions remontent au <strong style="color:var(--white);">2ème siècle</strong> —
+            bien avant les manuscrits les plus anciens que nous possédons.
+            Les Pères de l'Église en témoignent. Origène le confirme au 3ème siècle.
+            Metzger, Comfort et Wallace — parmi les plus grands défenseurs chrétiens de ces textes —
+            l'admettent dans leurs propres ouvrages académiques.
+          </p>
+          <p style="font-size:1rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+            Ce ne sont pas des conclusions islamiques. Ce sont les constats des
+            <strong style="color:var(--white);">meilleurs spécialistes chrétiens</strong> —
+            ceux qui défendent ces textes avec rigueur et sincérité.
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- CONCLUSION CHAPITRE 2 -->
+      <div style="background:var(--grey); border:1px solid var(--grey-mid); border-top:3px solid var(--red-bright); padding:2.5rem; margin-top:3rem;">
+        <p class="section-label" style="color:var(--red-bright); margin-bottom:1rem;">Ce que tout cela établit</p>
+        <p style="font-size:1rem; color:var(--grey-text); line-height:1.8; margin-bottom:1rem;">
+          Nous avons entre <strong style="color:var(--white);">400 000 et 500 000 variantes</strong>
+          dans les manuscrits du Nouveau Testament — soit 2,5 changements par mot.
+          Ces changements ne sont pas de simples erreurs de copie :
+          ils ont été effectués <strong style="color:var(--white);">intentionnellement</strong>,
+          dans un contexte où des copistes se copiaient entre eux de manière incohérente,
+          et modifiaient les textes pour éviter les contradictions
+          au nom de leurs convictions religieuses.
+        </p>
+        <p style="font-size:1rem; color:var(--grey-text); line-height:1.8; margin-bottom:0;">
+          Tout cela vient de <strong style="color:var(--white);">Daniel B. Wallace — élève de Bruce Metzger,
+          professeur au Dallas Theological Seminary</strong> — qui l'enseigne dans ses propres cours.
+          Ce sont des faits établis, documentés, et reconnus par ceux-là même
+          qui défendent le plus ardemment la fiabilité de la Bible.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KEY POINTS -->
+<section class="key-points" id="points">
+  <div class="key-points-inner">
+    <div class="key-points-header">
+      <p class="section-label">À retenir</p>
+      <h2>Les <span>3 Points</span> Essentiels</h2>
+    </div>
+    <div class="points-grid">
+      <div class="point-card">
+        <div class="point-number">01</div>
+        <div class="point-title">Aucun Original n'existe</div>
+        <p class="point-text">
+          Les <strong>autographes</strong> — c'est-à-dire les écrits originaux des apôtres — ont disparu.
+          Ce que les chrétiens possèdent aujourd'hui, ce sont des <strong>copies de copies</strong>,
+          parfois copiées des siècles après les originaux présumés.
+        </p>
+      </div>
+      <div class="point-card">
+        <div class="point-number">02</div>
+        <div class="point-title">Tous les manuscrits sont corrompus</div>
+        <p class="point-text">
+          Wallace le confirme : chaque manuscrit existant contient des <strong>erreurs humaines</strong> —
+          qu'il s'agisse d'erreurs de copie, de modifications intentionnelles, d'ajouts théologiques
+          ou de passages entiers absents dans certaines versions. C'est un fait académique, pas une opinion.
+        </p>
+      </div>
+      <div class="point-card">
+        <div class="point-number">03</div>
+        <div class="point-title">La science le confirme</div>
+        <p class="point-text">
+          La <strong>critique textuelle</strong> — la discipline que Wallace enseigne — existe
+          précisément pour tenter de reconstituer un texte "probable". Le simple fait qu'elle existe
+          prouve qu'on ne possède <strong>pas le texte certain et original</strong> de la Bible.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion" id="conclusion">
+  <p class="section-label">En résumé</p>
+  <h2>La <span>Conclusion</span><br>s'impose</h2>
+
+  <p>
+    Nous avons vu ensemble, à travers les travaux de Daniel B. Wallace que les manuscrits bibliques ne sont pas exempts de modifications. La critique textuelle elle-même existe précisément parce que les originaux ont disparu, que les copies se contredisent entre elles, et que leur restauration reste une entreprise subjective. Ces modifications sont réelles, documentées, intentionnelles pour certaines, et elles touchent des questions doctrinales fondamentales. Ce ne sont pas des conclusions islamiques ce sont les constats des meilleurs spécialistes chrétiens eux-mêmes.
+  </p>
+
+  <p>
+    Avoir <strong>beaucoup de copies d'un texte</strong> ne prouve pas que ces copies
+    sont fidèles aux originaux. <strong>Daniel B. Wallace</strong> — l'un des plus grands
+    défenseurs chrétiens de ces textes — le reconnaît lui-même. Et ses propres travaux
+    nous montrent clairement que la Bible telle que nous la connaissons aujourd'hui
+    a subi des modifications réelles, documentées et significatives.
+  </p>
+
+  <div class="conclusion-highlight">
+    <p>
+      <strong>La vraie question n'est pas de savoir si la Bible a été soigneusement copiée.</strong>
+      La question est de savoir si ce qui a été copié correspond aux paroles originales.
+      Et sur ce point, même les plus grands spécialistes chrétiens reconnaissent
+      <strong>qu'une certitude absolue est impossible</strong> — parce que les originaux n'existent plus.
+      Je te partage tout cela avec honnêteté  parce que ces faits méritent d'être connus. Et contrairement aux sources que tu m'as présentées, je m'appuie uniquement sur des spécialistes chrétiens reconnus académiquement — ceux-là même qui défendent la Bible — et non sur des témoignages personnels qui, aussi sincères soient-ils, ne constituent pas une preuve académique. Des témoignages qui, de surcroît, déforment la position islamique en la façonnant selon leurs propres croyances — exactement comme l'ont fait ces scribes dont nous venons de parler.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>Basé sur les travaux académiques de Daniel B. Wallace — Dallas Theological Seminary</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.intro-quote, .stat-card, .big-quote, .point-card').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
